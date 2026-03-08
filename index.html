@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AXI PRO MAX | Central System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* بهارات AXI الاحترافية */
+        :root {
+            --primary: #00e5ff;
+            --primary-glow: rgba(0, 229, 255, 0.4);
+            --bg: #030303;
+            --card: rgba(18, 18, 18, 0.85);
+            --border: rgba(0, 229, 255, 0.15);
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--bg);
+            background-image: 
+                radial-gradient(circle at 10% 10%, #00e5ff05, transparent 40%),
+                radial-gradient(circle at 90% 90%, #00e5ff05, transparent 40%);
+            color: #fff;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .axi-container {
+            width: 90%;
+            max-width: 420px;
+            background: var(--card);
+            backdrop-filter: blur(25px);
+            border: 1px solid var(--border);
+            border-radius: 35px;
+            padding: 40px 30px;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.9);
+            position: relative;
+            z-index: 10;
+        }
+
+        .hidden { display: none !important; }
+
+        /* الرأس والشعار */
+        .logo-box {
+            display: inline-block;
+            background: var(--primary);
+            color: #000;
+            font-weight: 800;
+            padding: 4px 14px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        /* المدخلات الذكية */
+        input {
+            width: 100%;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            background: rgba(0, 229, 255, 0.06);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.1);
+        }
+
+        /* الأزرار الفسفورية */
+        .axi-btn {
+            width: 100%;
+            background: var(--primary);
+            color: #000;
+            font-weight: 700;
+            padding: 16px;
+            border-radius: 16px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1rem;
+        }
+
+        .axi-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px var(--primary-glow);
+        }
+
+        /* قائمة المهام */
+        .task-list {
+            max-height: 350px;
+            overflow-y: auto;
+            margin-top: 20px;
+            padding-right: 5px;
+        }
+
+        .task-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 18px;
+            padding: 14px 20px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.4s ease forwards;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .delete-btn {
+            color: #ff5e5e;
+            background: rgba(255, 94, 94, 0.1);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .delete-btn:hover { background: #ff5e5e; color: #fff; }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            display: inline-block;
+            margin-left: 8px;
+            box-shadow: 0 0 10px #00ff88;
+        }
+    </style>
+</head>
+<body>
+
+<div class="axi-container">
+    <div id="auth-box">
+        <div style="text-align:center;">
+            <div class="logo-box">AXI AUTH</div>
+            <h2 style="font-weight: 800; margin-bottom: 30px;">نظام الدخول الآمن</h2>
+            <input type="email" id="email" placeholder="البريد الإلكتروني">
+            <input type="password" id="password" placeholder="كلمة السر">
+            <button class="axi-btn" id="login-btn">دخول النظام</button>
+        </div>
+    </div>
+
+    <div id="todo-box" class="hidden">
+        <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+            <div>
+                <div class="logo-box">AXI PRO</div>
+                <div id="user-info" style="font-size: 0.75rem; opacity: 0.6;"></div>
+            </div>
+            <button id="logout-btn" style="background:none; border:none; color:#666; cursor:pointer; font-size:0.8rem;">خروج</button>
+        </div>
+
+        <div style="display:flex; gap:10px;">
+            <input type="text" id="task-input" placeholder="ما هي الخطوة القادمة؟" style="margin:0;">
+            <button id="add-btn" class="axi-btn" style="width:60px; padding:0;">+</button>
+        </div>
+
+        <div id="task-list" class="task-list">
+            </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, query, where, orderBy, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/12.10.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBMjs3gEoERgHVPaIIZy1TWT3HrrYpdFRc",
+        authDomain: "axi-pro-893e9.firebaseapp.com",
+        projectId: "axi-pro-893e9",
+        storageBucket: "axi-pro-893e9.firebasestorage.app",
+        messagingSenderId: "59643614654",
+        appId: "1:59643614654:web:2e9b395d2659d2e9d655ef"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    // تسجيل الدخول
+    document.getElementById('login-btn').onclick = async () => {
+        const email = document.getElementById('email').value;
+        const pass = document.getElementById('password').value;
+        try { await signInWithEmailAndPassword(auth, email, pass); } 
+        catch (e) { alert("تأكد من بياناتك يا بطل!"); }
+    };
+
+    // تسجيل الخروج
+    document.getElementById('logout-btn').onclick = () => signOut(auth);
+
+    // مراقبة الجلسة
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            document.getElementById('auth-box').classList.add('hidden');
+            document.getElementById('todo-box').classList.remove('hidden');
+            document.getElementById('user-info').innerHTML = `<span class="status-dot"></span> متصل: ${user.email}`;
+            renderTasks(user.uid);
+        } else {
+            document.getElementById('auth-box').classList.remove('hidden');
+            document.getElementById('todo-box').classList.add('hidden');
+        }
+    });
+
+    // جلب المهام
+    function renderTasks(uid) {
+        const q = query(collection(db, "tasks"), where("uid", "==", uid), orderBy("date", "desc"));
+        onSnapshot(q, (snap) => {
+            const list = document.getElementById('task-list');
+            list.innerHTML = '';
+            snap.forEach(s => {
+                const item = document.createElement('div');
+                item.className = 'task-card';
+                item.innerHTML = `<span>${s.data().txt}</span><button class="delete-btn" onclick="delT('${s.id}')">×</button>`;
+                list.appendChild(item);
+            });
+        });
+    }
+
+    // إضافة مهمة
+    document.getElementById('add-btn').onclick = async () => {
+        const inp = document.getElementById('task-input');
+        if(inp.value.trim()) {
+            await addDoc(collection(db, "tasks"), {
+                txt: inp.value,
+                uid: auth.currentUser.uid,
+                date: new Date()
+            });
+            inp.value = '';
+        }
+    };
+
+    window.delT = async (id) => { await deleteDoc(doc(db, "tasks", id)); };
+</script>
+
+</body>
+</html>
